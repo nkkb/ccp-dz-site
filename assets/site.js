@@ -1,4 +1,5 @@
 import { ccpKey, toRip } from './ccp.js';
+import { t } from './i18n.js';
 
 const input = document.getElementById('demo-ccp');
 const rip = document.getElementById('demo-rip');
@@ -22,10 +23,9 @@ async function copy(button, text) {
     ok = document.execCommand('copy');
     area.remove();
   }
-  const label = button.dataset.label ?? (button.dataset.label = button.textContent);
-  button.textContent = ok ? 'Copié' : 'Copie impossible';
+  button.textContent = t(ok ? 'copied' : 'copyFailed');
   clearTimeout(button.timer);
-  button.timer = setTimeout(() => (button.textContent = label), 1300);
+  button.timer = setTimeout(() => (button.textContent = t(button.dataset.i18n)), 1300);
 }
 
 copyRip.addEventListener('click', () => current && copy(copyRip, toRip(current)));
@@ -36,8 +36,8 @@ function render() {
   error.textContent = '';
 
   let ccp = null;
-  if (raw && !/^\d+$/.test(raw)) error.textContent = 'Chiffres uniquement.';
-  else if (raw.replace(/^0+/, '').length > 10) error.textContent = 'Un numéro CCP a 10 chiffres au maximum.';
+  if (raw && !/^\d+$/.test(raw)) error.textContent = t('errDigits');
+  else if (raw.replace(/^0+/, '').length > 10) error.textContent = t('errLength');
   else if (raw) ccp = raw.replace(/^0+(?=\d)/, '');
 
   current = ccp;
@@ -63,6 +63,7 @@ function render() {
 }
 
 input.addEventListener('input', render);
+document.addEventListener('langchange', () => input.value && render());
 
 // ?ccp=12345678 pre-fills the demo (handy for sharing an example).
 const preset = new URLSearchParams(location.search).get('ccp');

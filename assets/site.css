@@ -111,6 +111,33 @@ a:hover { text-decoration-color: currentColor; }
 
 .bar nav a:hover, .bar nav a[aria-current="page"] { color: #fff; }
 
+.langs { display: flex; gap: 2px; }
+
+.langs button {
+  font: 500 14px/1 var(--font);
+  color: rgb(255 255 255 / 0.72);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.langs button:hover { color: #fff; }
+
+.langs button[aria-pressed="true"] { color: #fff; border-bottom-color: #fff; }
+
+/* Arabic: Michroma has no Arabic letters, so headings switch to Readex Pro. */
+[dir="rtl"] { --display: "Readex Pro", "Saira", sans-serif; }
+
+[dir="rtl"] h1, [dir="rtl"] h2 { letter-spacing: 0; }
+
+[dir="rtl"] .stamp { right: auto; left: 26px; }
+
+[dir="rtl"] .rip, [dir="rtl"] .slip input, [dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+
+[dir="rtl"] .slip input { text-align: right; }
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -404,6 +431,7 @@ code {
   .rip { white-space: normal; }
   .btn small { display: none; }
   .stamp { top: -20px; right: 14px; }
+  [dir="rtl"] .stamp { right: auto; left: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
