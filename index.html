@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clé CCP &amp; RIP : extension pour Chrome et Edge</title>
+  <meta name="description" content="Calculez la clé CCP et le RIP d'un compte Algérie Poste, vérifiez un RIP avant un virement et gardez vos comptes. Extension gratuite, tout reste sur votre ordinateur.">
+  <link rel="icon" href="favicon.png">
+  <link rel="preload" href="assets/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/michroma-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/b612mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="">Clé CCP &amp; RIP</a>
+      <nav aria-label="Navigation">
+        <a href="#extension">L'extension</a>
+        <a href="#installer">Installer</a>
+        <a href="#donnees">Vos données</a>
+        <a href="conditions.html">Conditions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>La clé CCP et le RIP, sans erreur.</h1>
+          <p class="lead">Une extension pour votre navigateur qui calcule la clé CCP et le RIP de n'importe quel compte Algérie Poste, vérifie un RIP avant un virement et garde vos comptes à portée de clic.</p>
+          <div class="cta">
+            <a class="btn btn-solid" href="downloads/ccp-dz-chrome-0.1.0.zip" download>Télécharger pour Chrome et Edge <small>.zip, 170 Ko</small></a>
+            <a href="#installer">Comment l'installer</a>
+          </div>
+          <p class="fine">Gratuite, version 0.1.0. Fonctionne aussi sur Brave et Opera.</p>
+        </div>
+
+        <form class="slip" id="demo" autocomplete="off" onsubmit="return false">
+          <div class="slip-head"><span>Essai en ligne</span></div>
+          <label for="demo-ccp">Numéro de compte CCP</label>
+          <input id="demo-ccp" inputmode="numeric" spellcheck="false" maxlength="14" placeholder="12345678" aria-describedby="demo-error">
+          <p class="slip-error" id="demo-error" aria-live="polite"></p>
+          <div class="slip-out">
+            <span class="k">RIP</span>
+            <output class="rip empty" id="demo-rip" for="demo-ccp">007 99999 ·········· ··</output>
+          </div>
+          <div class="slip-actions">
+            <button type="button" class="btn btn-solid" id="demo-copy-rip" disabled>Copier le RIP</button>
+            <button type="button" class="btn" id="demo-copy-ccp" disabled>Copier CCP et clé</button>
+          </div>
+          <div class="stamp" id="demo-stamp" hidden><span>Clé CCP</span><span id="demo-key"></span></div>
+          <p class="slip-note">Rien n'est envoyé ni enregistré par ce site.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="block" id="extension">
+      <div class="wrap">
+        <h2>Toujours à un clic, dans la barre du navigateur</h2>
+        <p class="intro">Trois onglets, en français, en arabe ou en anglais, en mode clair ou sombre.</p>
+        <div class="shots">
+          <figure>
+            <img src="assets/shots/calculer.png" width="720" height="1040" alt="L'onglet Calculer : le numéro CCP 12345678 donne la clé 28 et le RIP 007 99999 0012345678 03.">
+            <figcaption><strong>Calculer</strong>Tapez le numéro CCP : la clé et le RIP complet s'affichent, prêts à copier.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/shots/verifier.png" width="720" height="1040" alt="L'onglet Vérifier : un RIP collé est marqué valide, avec le numéro CCP et sa clé.">
+            <figcaption><strong>Vérifier</strong>Collez un RIP avant un virement : une faute de frappe est détectée tout de suite.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/shots/comptes.png" width="720" height="1040" alt="L'onglet Mes comptes : une liste de comptes enregistrés avec leur RIP et un bouton pour le copier.">
+            <figcaption><strong>Mes comptes</strong>Enregistrez vos comptes sous un nom et copiez leur RIP en un clic.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="installer">
+      <div class="wrap install">
+        <div>
+          <h2>Installer en deux minutes</h2>
+          <p class="intro">L'extension n'est pas encore sur le Chrome Web Store. En attendant, elle s'installe à la main.</p>
+          <ol class="steps">
+            <li><strong>Téléchargez le fichier .zip</strong><p><a href="downloads/ccp-dz-chrome-0.1.0.zip" download>ccp-dz-chrome-0.1.0.zip</a></p></li>
+            <li><strong>Décompressez-le</strong><p>Clic droit sur le fichier, puis « Extraire tout ». Gardez le dossier obtenu : le navigateur s'en sert.</p></li>
+            <li><strong>Ouvrez la page des extensions</strong><p>Tapez l'adresse de votre navigateur dans la barre d'adresse (voir le tableau).</p></li>
+            <li><strong>Activez le mode développeur</strong><p>Un interrupteur en haut à droite sur Chrome, à gauche sur Edge.</p></li>
+            <li><strong>Cliquez sur « Charger l'extension non empaquetée »</strong><p>Choisissez le dossier décompressé. Épinglez ensuite l'extension avec l'icône en forme de pièce de puzzle.</p></li>
+          </ol>
+        </div>
+        <aside class="browsers" aria-labelledby="browsers-title">
+          <h3 id="browsers-title">Adresse de la page des extensions</h3>
+          <table>
+            <tr><th>Chrome</th><td><code>chrome://extensions</code></td></tr>
+            <tr><th>Edge</th><td><code>edge://extensions</code></td></tr>
+            <tr><th>Brave</th><td><code>brave://extensions</code></td></tr>
+            <tr><th>Opera</th><td><code>opera://extensions</code></td></tr>
+            <tr><th>Firefox</th><td class="soon">Bientôt</td></tr>
+          </table>
+          <p>Le navigateur peut afficher un avertissement sur les extensions en mode développeur : c'est normal pour une extension installée hors boutique.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" id="donnees">
+      <div class="wrap data">
+        <div>
+          <h2>Vos données restent sur votre ordinateur</h2>
+          <p>Nous ne collectons rien. Pas de compte à créer, pas de serveur, pas de statistiques.</p>
+          <p>Les comptes que vous enregistrez sont stockés dans votre navigateur, sur votre appareil. Supprimer l'extension les supprime aussi.</p>
+          <p><a href="conditions.html">Lire les conditions d'utilisation</a></p>
+        </div>
+        <ul>
+          <li>Une seule permission demandée : le stockage local.</li>
+          <li>Aucune connexion à Internet pour calculer ou vérifier.</li>
+          <li>Aucun cookie, aucune publicité, aucun pisteur.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Clé CCP &amp; RIP n'est pas affilié à Algérie Poste. Vérifiez toujours un RIP avant un virement.</p>
+      <a href="conditions.html">Conditions d'utilisation</a>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/site.js"></script>
+</body>
+</html>
